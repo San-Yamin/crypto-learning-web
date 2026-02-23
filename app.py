@@ -1,7 +1,6 @@
 from flask import Flask, render_template, request, session, redirect, url_for, jsonify, flash
 from config import Config
 import os
-import hashlib
 
 app = Flask(__name__)
 app.config.from_object(Config)
@@ -99,7 +98,7 @@ MODULE_DATA = {
         "tool_name": "RSA Calculator",
         "external_tool_url": "https://www.cs.drexel.edu/~popyack/Courses/CSP/Fa17/notes/10.1_Cryptography/RSAWorksheetv4e.html",
         "mission_cipher": {"p": 61, "q": 53, "e": 17},
-        "correct_answer": str(pow(17, -1, (61-1)*(53-1))),
+        "correct_answer": "2753",
         "hint": "d is the modular inverse of e mod (p-1)(q-1).",
         "reference_links": [
             {"label": "RSA Cryptosystem (Wikipedia)", "url": "https://en.wikipedia.org/wiki/RSA_cryptosystem"},
@@ -276,8 +275,6 @@ def module(module_id):
 
     if request.method == 'POST':
         user_input = request.form.get('answer', '').strip()
-        if hashlib.sha256(user_input.encode()).hexdigest() == module_data['mission_cipher']:
-    	    is_correct = True
 
         # Check answer
         is_correct = False
